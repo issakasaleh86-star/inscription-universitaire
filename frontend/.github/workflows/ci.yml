@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/inscriptions"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Backend - installation et vérification
+        working-directory: backend
+        run: |
+          npm ci
+          npx prisma generate
+          node --check server.js
+
+      - name: Frontend - installation et construction
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
