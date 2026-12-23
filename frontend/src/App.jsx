@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate } from "react-router-dom";
-
+import { HashRouter, Routes, Route, Link, Navigate, useNavigate } from "react-router-dom";
 const API = "http://localhost:3000";
 
 function Contenu() {
@@ -201,8 +200,8 @@ function Contenu() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Contenu />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
