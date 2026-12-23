@@ -13,6 +13,8 @@ Application web de gestion des inscriptions universitaires, réalisée dans le c
 - Backend : Node.js, Express
 - Base de données : PostgreSQL avec Prisma (ORM)
 - Sécurité : JWT, bcryptjs
+- Intégration continue : GitHub Actions (.github/workflows/ci.yml)
+- Conteneurisation : Docker Compose (Dockerfile et docker-compose.yml)
 
 ## Prérequis
 - Node.js
@@ -43,11 +45,15 @@ L'application s'ouvre sur http://localhost:5173
 
 Mode construit : après npm run build dans le dossier frontend, le backend sert directement le site sur http://localhost:3000.
 
+### 4. Avec Docker (alternative)
+docker compose up --build
+L'application est alors disponible sur http://localhost:3000, avec sa propre base PostgreSQL.
+
 ## Compte administrateur de test
 - Email : admin@univ.td
 - Mot de passe : admin123
 
-## Ce qui reste à faire
-- Docker Compose
-- GitHub Actions (intégration continue)
-- Déploiement en ligne
+## État d'avancement
+- Fait : application complète, base PostgreSQL avec Prisma, GitHub Actions, fichiers Docker Compose.
+- Docker Compose : les fichiers sont écrits, mais la construction n'a pas pu être menée à terme en raison d'une connexion internet trop lente (échec du téléchargement des paquets npm dans le conteneur). À retester.
+- Reste à faire : déploiement en ligne.
