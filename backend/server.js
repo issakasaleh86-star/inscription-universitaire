@@ -185,7 +185,8 @@ async function creerAdmin() {
   }
 }
 
-app.listen(3000, async () => {
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, async () => {
   try {
     await creerAdmin();
     console.log("Serveur lancé sur http://localhost:3000");
