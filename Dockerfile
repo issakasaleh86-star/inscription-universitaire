@@ -17,4 +17,4 @@ RUN npx prisma generate
 COPY backend/ ./
 COPY --from=front /app/frontend/dist /app/frontend/dist
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && node server.js"]
+CMD ["sh", "-c", "npx prisma db push && node server.js"]
