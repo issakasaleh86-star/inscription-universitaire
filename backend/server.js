@@ -179,7 +179,7 @@ async function creerAdmin() {
   const existe = await prisma.utilisateur.findUnique({ where: { email } });
   if (!existe) {
     await prisma.utilisateur.create({
-      data: { email, motDePasse: bcrypt.hashSync("admin123", 10), role: "admin" },
+      data: { email, motDePasse: bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10), role: "admin" },
     });
     console.log("Compte administrateur créé");
   }
