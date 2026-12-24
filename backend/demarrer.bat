@@ -10,4 +10,3 @@ call npx prisma generate
 call npx prisma db push --skip-generate
 start "" cmd /c "timeout /t 4 >nul && start http://localhost:3000"
 node server.js
-pause
