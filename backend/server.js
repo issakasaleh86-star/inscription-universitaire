@@ -176,13 +176,13 @@ app.use(express.static(path.join(__dirname, "..", "frontend", "dist")));
 // ===== Démarrage =====
 async function creerAdmin() {
   const email = "admin@univ.td";
-  const existe = await prisma.utilisateur.findUnique({ where: { email } });
-  if (!existe) {
-    await prisma.utilisateur.create({
-      data: { email, motDePasse: bcrypt.hashSync(process.env.ADMIN_PASSWORD, 10), role: "admin" },
-    });
-    console.log("Compte administrateur créé");
-  }
+  const motDePasse = bcrypt.hashSync(process.env.ADMIN_PASSWORD || "admin123", 10);
+  await prisma.utilisateur.upsert({
+    where: { email },
+    update: { motDePasse, role: "admin" },
+    create: { email, motDePasse, role: "admin" },
+  });
+  console.log("Compte administrateur prêt");
 }
 
 const PORT = process.env.PORT || 3000;
