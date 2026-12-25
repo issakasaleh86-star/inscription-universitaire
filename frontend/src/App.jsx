@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, Link, Navigate, useNavigate } from "react-router-dom";
-const API = "http://localhost:3000";
+const API = import.meta.env.DEV ? "http://localhost:3000" : "";
 
 function Contenu() {
   const navigate = useNavigate();
